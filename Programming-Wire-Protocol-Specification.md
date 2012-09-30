@@ -47,3 +47,7 @@ Programmer must send this request, then wait info.write_sleep milliseconds befor
 usb control transfer, wIndex and wValue both set to 0, no data in or out. This request causes bootloader to immediately disconnect from USB interface and run user program. No more requests can be sent to device after this one, but if firmware uploaded via bootloader includes usb functionality, you can expect it to connect to host computer in no greater than (info.write_sleep * info.pages) milliseconds.
 
 Execute request can be sent either after all programming has finished, or after no programming has taken place to immediately leave bootloader without doing anything. Bootloader on some devices may stay connected until execute is called, while others may time out after a period of inactivity and automatically execute.
+
+## Bugs and Special Cases ##
+
+micronucleus versions 1.02 and below do not like having their last page fully programmed. In this instance the uploading program should on the final page, not provide the last 6 bytes, making that page 58 bytes long. If the full 64 bytes are programmed the bootloader will erase the final page, writing 0xFF to every byte. In 1.03 bootloader and later this bug is resolved.
