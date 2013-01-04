@@ -1,14 +1,14 @@
-Ubuntu and other modern Linux distibutions use udev to manage device files when USB devices are added and removed. By default, udev will create a device with read-only permission which will not allow to you download code. You must place the udev rules below into a file named /etc/udev/rules.d/49-digispark.rules
+Ubuntu and other modern Linux distibutions use udev to manage device files when USB devices are added and removed. By default, udev will create a device with read-only permission which will not allow to you download code. You must place the udev rules below into a file named /etc/udev/rules.d/49-micronucleus.rules
 
 These rules are adapted from those used for Teensy boards, maintained [here](http://www.pjrc.com/teensy/49-teensy.rules)
 
 ```
-# UDEV Rules for Digispark boards.
+# UDEV Rules for Micronucleus boards including the Digispark.
 # This file must be placed at:
 #
-# /etc/udev/rules.d/49-digispark.rules    (preferred location)
+# /etc/udev/rules.d/49-micronucleus.rules    (preferred location)
 #   or
-# /lib/udev/rules.d/49-digispark.rules    (req'd on some broken systems)
+# /lib/udev/rules.d/49-micronucleus.rules    (req'd on some broken systems)
 #
 # After this file is copied, physically unplug and reconnect the board.
 #
