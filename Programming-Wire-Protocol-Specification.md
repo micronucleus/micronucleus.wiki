@@ -39,12 +39,12 @@ USB control transfer, request number 1:
  * `wValue`: length of data included in request. Must be identical to info.page_size.
  * data out: `info.page_size` bytes to be written to memory at wIndex address
 
-Programmer must send this request, then wait info.write_sleep milliseconds before sending any further usb traffic to device. Write Page requests must be sent in order, writing address 0, then address 64, then 128, 192, and so on (supposing page_size is 64). All pages must be written. Under no circumstances write any other pages before writing page at address 0.
+Programmer must send this request, then wait `info.write_sleep` milliseconds before sending any further usb traffic to device. Write Page requests must be sent in order, writing address 0, then address 64, then 128, 192, and so on (supposing page_size is 64). All pages must be written. Under no circumstances write any other pages before writing page at address 0.
 
 
 ## Execute Request ##
 
-usb control transfer, wIndex and wValue both set to 0, no data in or out. This request causes bootloader to immediately disconnect from USB interface and run user program. No more requests can be sent to device after this one, but if firmware uploaded via bootloader includes usb functionality, you can expect it to connect to host computer in no greater than (info.write_sleep * info.pages) milliseconds.
+usb control transfer, wIndex and wValue both set to 0, no data in or out. This request causes bootloader to immediately disconnect from USB interface and run user program. No more requests can be sent to device after this one, but if firmware uploaded via bootloader includes usb functionality, you can expect it to connect to host computer quite soon. In this way you can create apps which use devices like digisparks and littlewires, automatically installing a firmware when you plug them in, then using the firmware to do some useful work. `commandline/library/micronucleus_lib.c` will help you on this quest if you're writing in C based languages.
 
 Execute request can be sent either after all programming has finished, or after no programming has taken place to immediately leave bootloader without doing anything. Bootloader on some devices may stay connected until execute is called, while others may time out after a period of inactivity and automatically execute.
 
