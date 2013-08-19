@@ -5,11 +5,11 @@ This document aims to specify with precision the process a program upload tool m
 1. Start watching the computer's USB bus for device connections, looking for micronucleus's exclusive vid/pid pair.
 2. Ask user to plug micronucleus-bootloaded device in to computer.
 3. As soon as device is detected (you may need to add a short delay here of about 0.2 seconds)...
-3. Send *info* request, and parse data in to useful structure. Store this data for later - it shouldn't be queried again.
-4. Send *erase* request, and wait `info.erase_sleep` milliseconds.
-5. Send *write page* request, and wait `info.write_sleep` milliseconds.
-6. Repeat step five until every page has been written. If user's program is not long enough to fill every page, pad out the final pages with 0xFF's, but always write every page. All write requests must contain precisely one page's worth of data - no more, no less.
-7. Optionally send an *execute* request to exit bootloader and launch the user's program. User's program may launch automatically after a timeout regardless.
+4. Send *info* request, and parse data in to useful structure. Store this data for later - it shouldn't be queried again.
+5. Send *erase* request, and wait `info.erase_sleep` milliseconds.
+6. Send *write page* request, and wait `info.write_sleep` milliseconds.
+7. Repeat step six until every page has been written. If user's program is not long enough to fill every page, pad out the final pages with 0xFF's, but always write every page. All write requests must contain precisely one page's worth of data - no more, no less.
+8. Optionally send an *execute* request to exit bootloader and launch the user's program. User's program may launch automatically after a timeout regardless.
 
 
 ## Info Request ##
