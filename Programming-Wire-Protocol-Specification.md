@@ -9,7 +9,7 @@ This document aims to specify with precision the process a program upload tool m
 5. Send *erase* request, and wait `info.erase_sleep` milliseconds.
 6. Send *write page* request, and wait `info.write_sleep` milliseconds.
 7. Repeat step six until every page has been written. If user's program is not long enough to fill every page, pad out the final pages with 0xFF's, but always write every page. All write requests must contain precisely one page's worth of data - no more, no less.
-8. Optionally send an *execute* request to exit bootloader and launch the user's program. User's program may launch automatically after a timeout regardless.
+8. Optionally send an *execute* request to exit bootloader and launch the user's program. User's program may launch automatically after a timeout regardless. If you don't want the device to time out, send it info requests at a rate of one per second to keep hold of it.
 
 
 ## Info Request ##
