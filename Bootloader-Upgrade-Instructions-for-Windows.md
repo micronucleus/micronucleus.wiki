@@ -1,0 +1,2 @@
+See here for instructions: https://www.iot-experiments.com/micronucleus-bootloader-upgrade/  
+and here for the firmware .hex file: https://github.com/micronucleus/micronucleus/tree/v1.11/upgrade/releases
